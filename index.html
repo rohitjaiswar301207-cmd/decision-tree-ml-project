@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Decision Tree ML Project | My ML Notebook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="#"><span class="brand-icon">🌳</span> MY ML NOTEBOOK <small>/ DECISION TREE PROJECT</small></a><nav><a href="#about">Overview</a><a href="#workflow">Workflow</a><a href="#demo">Prediction Lab</a><a href="#python">Python</a></nav></header>
+<main>
+<section class="hero">
+<div class="eyebrow"><span></span> MACHINE LEARNING • MINI PROJECT</div>
+<div class="hero-grid"><div><h1>Learn how a<br><em>tree decides.</em></h1><p class="lead">A practical Decision Tree classification project that predicts whether a student is likely to pass based on study hours and attendance.</p><div class="hero-actions"><a class="btn primary" href="#demo">Try the prediction lab ↗</a><a class="btn secondary" href="#python">Explore the code</a></div><div class="byline">PROJECT BY <b>Rohit Jaiswar</b> <span>·</span> SY BSc Data Science</div></div>
+<div class="tree-card"><div class="tree-head"><span>MODEL FLOW</span><span class="live">● DEMO TREE</span></div><div class="tree"><div class="node root">Study hours ≥ 4?</div><div class="branches"><div class="branch"><span class="edge">NO</span><div class="node question">Attendance ≥ 65%?</div><div class="branches mini"><div><span class="edge">YES</span><div class="node leaf pass">PASS</div></div><div><span class="edge">NO</span><div class="node leaf fail">REVIEW</div></div></div></div><div class="branch"><span class="edge">YES</span><div class="node leaf pass">PASS</div></div></div></div><p class="tree-note">Illustrative decision path · not the trained model's exact structure</p></div></div>
+<div class="stats"><div><b>01</b><span>Supervised learning</span></div><div><b>02</b><span>Classification task</span></div><div><b>03</b><span>Interpretable model</span></div></div>
+</section>
+<section id="about" class="section"><div class="section-tag">01 / THE CONCEPT</div><div class="section-grid"><div><h2>What is a<br>Decision Tree?</h2></div><div><p class="large">A Decision Tree is a supervised machine learning algorithm that makes predictions by asking a sequence of questions about input features.</p><p>It looks like a flowchart. Each internal node represents a feature-based question, each branch represents an answer, and each leaf node gives the final prediction. Decision Trees can be used for classification and regression.</p><div class="definition-grid"><article><b>ROOT NODE</b><p>The first question that splits the dataset.</p></article><article><b>BRANCH</b><p>A possible outcome of a decision.</p></article><article><b>LEAF NODE</b><p>The final predicted class or value.</p></article></div></div></div></section>
+<section id="workflow" class="section tinted"><div class="section-tag">02 / MODEL WORKFLOW</div><h2>From student data<br>to a prediction.</h2><div class="steps"><article><span>01</span><h3>Collect data</h3><p>Use study hours and attendance as input features, with pass/fail as the target label.</p></article><article><span>02</span><h3>Split data</h3><p>Separate training and testing data to evaluate performance on unseen examples.</p></article><article><span>03</span><h3>Train model</h3><p>The algorithm selects useful splits using a criterion such as Gini impurity.</p></article><article><span>04</span><h3>Predict & evaluate</h3><p>Predict student outcomes and evaluate using accuracy, precision, recall and F1-score.</p></article></div><div class="formula"><div><span>GINI IMPURITY</span><strong>Gini = 1 − Σ pᵢ²</strong><small>Lower impurity means a more homogeneous group.</small></div><div><span>ENTROPY</span><strong>H(S) = −Σ pᵢ log₂(pᵢ)</strong><small>Information gain measures the reduction in entropy.</small></div></div></section>
+<section id="demo" class="section"><div class="section-tag">03 / INTERACTIVE PLAYGROUND</div><div class="section-grid"><div><h2>Try a student<br>prediction.</h2><p>Change the values and see how a simple illustrative decision rule classifies the student. This browser demo is educational; it is not a live call to the Python-trained model.</p></div><div class="demo-card"><div class="field"><label for="hours">STUDY HOURS PER DAY <strong id="hoursVal">5</strong></label><input id="hours" type="range" min="0" max="10" value="5" step="0.5"></div><div class="field"><label for="attendance">ATTENDANCE <strong id="attendanceVal">75%</strong></label><input id="attendance" type="range" min="0" max="100" value="75" step="1"></div><button id="predict" class="btn primary full">Run prediction ↗</button><div class="result" aria-live="polite"><span id="resultLabel">PREDICTION</span><h3 id="result">Likely to Pass</h3><p id="reason">Study hours are at least 4 per day.</p></div></div></div></section>
+<section id="python" class="section code-section"><div class="section-tag">04 / PYTHON IMPLEMENTATION</div><div class="section-grid"><div><h2>Build it with<br>Scikit-learn.</h2><p>The complete Python training script is included in the project folder under <code>model/decision_tree.py</code>. Install the listed dependencies and run it locally.</p><a class="text-link" href="README.md">Read setup instructions ↗</a></div><pre><code>from sklearn.tree import DecisionTreeClassifier
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score
+
+X = [[1, 55], [2, 60], [4, 75],
+     [5, 80], [6, 85], [3, 65]]
+y = [0, 0, 1, 1, 1, 0]
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.33, random_state=42
+)
+
+model = DecisionTreeClassifier(
+    criterion="gini", max_depth=3, random_state=42
+)
+model.fit(X_train, y_train)
+predictions = model.predict(X_test)
+print("Accuracy:", accuracy_score(y_test, predictions))</code></pre></div></section>
+<section class="section conclusion"><div class="section-tag">05 / CONCLUSION</div><h2>Simple questions.<br>Understandable decisions.</h2><p>Decision Trees are useful because their rules are easy to interpret. Their depth should be controlled to reduce overfitting, and their performance should be checked on unseen data. This project demonstrates the basic workflow of building and exploring a classification model.</p></section>
+</main>
+<footer><span>MY ML NOTEBOOK · DECISION TREE PROJECT</span><span>Built for learning machine learning</span></footer>
+<script src="script.js"></script>
+</body></html>
